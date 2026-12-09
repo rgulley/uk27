@@ -4,7 +4,7 @@ import { firebaseConfig, OWNER_EMAIL } from './config.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GIVE = 'https://hbcwaco.managedmissions.com/Donations/Donate/107993?personId=897049';
-const DEFAULT_STORY = "I'm going because Jesus changed my life, and I want people in Britain my age to hear the same good news I did.\n\nMost people think of the UK as a Christian country. It isn't anymore. Fewer than half of people there call themselves Christian, and almost no one under 35 is in church on a Sunday. The churches we're partnering with are faithful, but small, and they've asked for help reaching young people.\n\nFor ten days I'll be serving one of those churches: teaching in schools, running events for kids and students, and having real conversations about Jesus. I need $2,100 to get there, and even more than that I need people praying. Would you be part of it?";
+const DEFAULT_STORY = "I'm going because Jesus changed my life, and I want people my age in Britain to have the chance to hear the same good news.\n\nMany of us think of the UK as a Christian country, but a lot has changed. Fewer than half of people there now call themselves Christian, and only about 4 in 100 people under 35 attend church each week. The churches we're partnering with are faithful and full of heart, and they've asked for help reaching young people in their towns.\n\nFor ten days, I'll be serving alongside one of those churches: teaching in schools, helping with events for kids and students, and having real conversations about faith. I need to raise $2,100 to go, and even more than that, I'd be grateful for your prayers. Would you consider being part of this with me?";
 const SCHED = [['Mar 6','Depart DFW','Load the buses at Highland at 1 PM, overnight flight to Heathrow'],['Mar 7','Land in London',''],['Mar 8','London day','See the city and fight off jet lag'],['Mar 9','Train to ministry cities','Teams split, meet church leaders, start prep'],['Mar 10–13','Ministry days','Schools, outreach, events, prayer'],['Mar 14','Worship with our churches','Then back to a London hotel'],['Mar 15','Fly home','In Waco that evening']];
 const CITIES = [['Birtley'],['Colburn','new'],['Consett'],['Durham'],['Edinburgh','new'],['Hexham'],['London'],['Newcastle'],['Porthcawl'],['Redcar'],['Reigate','new'],['Sunderland'],['Teesside'],['University Green','new'],['University Gold','new']];
 const COST = [['Flights',1360],['Hotels',395],['Rail pass',150],['Ministry city lodging, food and travel',150],['Airport bus',45]];
@@ -42,7 +42,7 @@ function videoEmbed(url) {
 }
 function renderFeed() {
   const list = posts.filter(p => filter === 'All' || p.type === filter);
-  if (!list.length) { $('feed').innerHTML = `<div class="empty">${posts.length ? 'Nothing in this category yet.' : 'Updates start when we land in London on March 7. Check back then!'}</div>`; return; }
+  if (!list.length) { $('feed').innerHTML = `<div class="empty">${posts.length ? 'Nothing in this category yet.' : 'Updates will start when we land in London on March 7. Thank you for checking in!'}</div>`; return; }
   $('feed').innerHTML = list.map(p => {
     const d = p.date ? new Date(p.date + 'T12:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '';
     const emb = videoEmbed(p.video);
@@ -101,7 +101,7 @@ async function shrink(file) {
     editing = !!user && user.email === OWNER_EMAIL;
     $('editor').hidden = !editing;
     $('signIn').hidden = editing;
-    if (user && !editing) { au.signOut(fb.auth); alert('Only Rob can post on this site.'); }
+    if (user && !editing) { au.signOut(fb.auth); alert('Sorry, only Rob can post on this site.'); }
     if (editing) { fillSettings(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
     renderFeed();
   });
