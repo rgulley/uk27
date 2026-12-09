@@ -94,9 +94,11 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
 .story blockquote{margin:0;font:400 clamp(19px,2vw,22px)/1.6 "Source Serif 4",Georgia,serif;white-space:pre-line}
 .story .note{font-size:13px;color:var(--soft);margin-top:14px}
+.story .me{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-top:22px;box-shadow:0 18px 40px -18px rgba(11,31,58,.45);border:4px solid var(--red)}
+@media(max-width:760px){.story .me{max-width:260px}}
 @media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap"><div><h2>Why I'm going</h2><p class="lede">A note from me, Rob, a senior at Baylor.</p></div>
+<div class="wrap"><div><h2>Why I'm going</h2><p class="lede">A note from me, Rob, a senior at Baylor.</p><img class="me" src="me.jpg" width="320" height="400" alt="Rob Gulley smiling in a white cowboy hat and black bow tie"></div>
 <div><blockquote id="storyOut"></blockquote><p class="note" id="storyNote">Draft written for Rob to personalize.</p></div></div>
 </section>
 
