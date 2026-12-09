@@ -28,6 +28,8 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 .btn.fill{background:#fff;color:var(--red);border-color:#fff}
 .btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .scroll{overflow-x:auto}
+.mo .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.mo .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -43,13 +45,13 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 .top a:hover{opacity:1;text-decoration:underline}
 @media(max-width:900px){.top{position:static}}
 </style>
-<div class="wrap"><b>UK27 · Rob</b><a href="#why">Why the UK</a><a href="#trip">The trip</a><a href="#give">Give</a><a href="#pray">Pray</a><a href="#updates">Updates</a></div>
+<div class="wrap"><b>UK27 · Rob</b><a href="#why">Why the UK</a><a href="#trip">The trip</a><a href="#tracker">Flight tracker</a><a href="#give">Give</a><a href="#pray">Pray</a><a href="#updates">Updates</a></div>
 </nav>
 
 <header class="hero band">
 <style>
 .hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;transform:translateY(var(--gy,0px));width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
 .hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-bottom:.3em}
 .hero p{font-size:18px;max-width:46ch;opacity:.95}
@@ -62,7 +64,8 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 .pass .route{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
 .pass .code{font:800 clamp(34px,5vw,52px)/1 Archivo,sans-serif}
 .pass .plane{flex:1;height:2px;background:repeating-linear-gradient(90deg,#c8102e 0 8px,transparent 8px 14px);position:relative}
-.pass .plane svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;fill:#c8102e}
+.pass .plane::before{content:"";position:absolute;left:0;top:-1px;height:4px;width:var(--p,0%);background:#c8102e;border-radius:2px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.pass .plane svg{position:absolute;left:var(--p,50%);transition:left 1.6s cubic-bezier(.2,.8,.2,1);top:50%;transform:translate(-50%,-50%);width:26px;height:26px;fill:#c8102e}
 .pass .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;font-weight:700;font-size:15px}
 .pass .head{display:flex;justify-content:space-between;align-items:center;font:800 13px Inter,sans-serif;color:#c8102e}
 .meter{height:12px;border-radius:9px;background:#e3e8f0;overflow:hidden}
@@ -152,6 +155,43 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 <h3>What we'll be doing</h3>
 <ul class="doing"><li>Teaching about Christian beliefs in local schools and community events</li><li>Evangelism and outreach alongside church members</li><li>Kids and family events in the style of VBS</li><li>Soccer ministry, youth and young adult nights, and a Texas line-dancing night</li><li>Prayer and worship nights</li><li>Helping churches build lasting relationships with the people who come</li></ul>
 <p class="lede" style="font-size:15px;margin-top:18px">Most teams stay with host families from church members during the week.</p></div>
+</div>
+</section>
+
+<section class="band trk" id="tracker">
+<style>
+.trk{background:linear-gradient(180deg,#081a33,#0b1f3a);color:#fff;overflow:hidden}
+.trk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.trk .lede{color:#c3cede}
+.trk-fig{position:relative}
+.trk-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.trk-grid line{stroke:rgba(255,255,255,.07);stroke-width:1}
+.trk-route{fill:none;stroke:#3a5580;stroke-width:3;stroke-dasharray:8 9;stroke-linecap:round}
+#trkDone{fill:none;stroke:#ff5a6e;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 9999;filter:drop-shadow(0 0 6px rgba(255,90,110,.6))}
+.trk-end{fill:#fff}.trk-city{fill:#fff;font:800 22px Archivo,sans-serif}.trk-sub{fill:#9fb0c8;font:500 14px Inter,sans-serif}
+.trk-dot{fill:#0b1f3a;stroke:#9fb0c8;stroke-width:2}.trk-lab{fill:#9fb0c8;font:600 14px Inter,sans-serif;text-anchor:middle}
+#trkPlane path{fill:#fff;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.trk-big{font:800 clamp(22px,2.4vw,28px)/1.25 Archivo,sans-serif;margin:18px 0 6px}
+.trk-left{color:#ff8a99;font-weight:700}
+.trk .btn{margin-top:20px;background:#fff;color:#c8102e;border-color:#fff}
+#trkPlane path{transform:scale(1.6)}
+@media(max-width:820px){.trk .wrap{grid-template-columns:minmax(0,1fr)}.trk-lab{font-size:30px}.trk-city{font-size:44px}.trk-sub{display:none}.trk-route{stroke-width:6;stroke-dasharray:14 14}#trkDone{stroke-width:9}.trk-dot{r:9;stroke-width:3}.trk-end{r:14}#trkPlane path{transform:scale(2.8)}.trk-fig{margin-top:8px}}
+</style>
+<div class="wrap">
+<div class="trk-meta"><h2>Flight tracker</h2><p class="lede">Every gift moves the plane closer to London. Each $21 carries it 1% of the way.</p>
+<p class="trk-big" id="trkText" aria-live="polite">Loading the latest total…</p><p class="trk-left" id="trkLeft"></p>
+<a class="btn" href="https://hbcwaco.managedmissions.com/Donations/Donate/107993?personId=897049">Help it fly</a></div>
+<div class="trk-fig" role="img" aria-label="Map-style flight path from Dallas Fort Worth to London, with a plane showing fundraising progress">
+<svg viewBox="0 0 1000 340">
+<g class="trk-grid"><line x1="0" y1="60" x2="1000" y2="60"/><line x1="0" y1="140" x2="1000" y2="140"/><line x1="0" y1="220" x2="1000" y2="220"/><line x1="0" y1="300" x2="1000" y2="300"/><line x1="200" y1="0" x2="200" y2="340"/><line x1="400" y1="0" x2="400" y2="340"/><line x1="600" y1="0" x2="600" y2="340"/><line x1="800" y1="0" x2="800" y2="340"/></g>
+<path id="trkPath" class="trk-route" d="M90,270 C300,40 690,10 910,150"/>
+<path id="trkDone" d="M90,270 C300,40 690,10 910,150"/>
+<g id="trkMarks"></g>
+<circle class="trk-end" cx="90" cy="270" r="9"/><circle class="trk-end" cx="910" cy="150" r="9"/>
+<text class="trk-city" x="62" y="318">DFW</text><text class="trk-sub" x="132" y="318">Dallas Fort Worth</text>
+<text class="trk-city" x="862" y="206">LHR</text><text class="trk-sub" x="870" y="222">London</text>
+<g id="trkPlane"><path d="M18,0 L10,-3 L2,-3 L-6,-14 L-10,-14 L-5,-3 L-13,-3 L-16,-8 L-19,-8 L-17,0 L-19,8 L-16,8 L-13,3 L-5,3 L-10,14 L-6,14 L2,3 L10,3 Z"/></g>
+</svg></div>
 </div>
 </section>
 
@@ -260,5 +300,6 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
 </footer>
 
 <script type="module" src="app.js"></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
