@@ -13,6 +13,7 @@ const TYPES = ['All','Update','Blog','Vlog','Prayer'];
 let S = { raised: 200, city: '', story: '' };
 let posts = [], filter = 'All', editing = false;
 let fb = null; // { db, auth, fs, au }
+let justSignedIn = false;
 const photoCache = new Map();
 
 // ---------- static parts ----------
@@ -93,6 +94,7 @@ async function shrink(file) {
   });
 
   $('signIn').addEventListener('click', async () => {
+    justSignedIn = true;
     try { await au.signInWithPopup(fb.auth, new au.GoogleAuthProvider()); }
     catch (e) { if (e.code !== 'auth/popup-closed-by-user') alert('Sign-in failed: ' + e.message); }
   });
@@ -102,7 +104,8 @@ async function shrink(file) {
     $('editor').hidden = !editing;
     $('signIn').hidden = editing;
     if (user && !editing) { au.signOut(fb.auth); alert('Sorry, only Rob can post on this site.'); }
-    if (editing) { fillSettings(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
+    if (editing) { fillSettings(); if (justSignedIn) $('editor').scrollIntoView({ behavior: 'smooth' }); }
+    justSignedIn = false;
     renderFeed();
   });
 })();
